@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEFR B1 Reading Assessment for Adults</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Styling for print output */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+            }
+            .print-header {
+                border-bottom: 2px solid #1e293b !important;
+                padding-bottom: 12px !important;
+                margin-bottom: 20px !important;
+            }
+            @page {
+                size: A4;
+                margin: 1.5cm;
+            }
+        }
+
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- Header Navigation (hidden in print) -->
+    <header class="bg-indigo-900 text-white shadow-md no-print sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="bg-indigo-600 text-white font-bold text-xs px-2.5 py-1 rounded-md tracking-wider uppercase">CEFR B1</span>
+                <h1 class="text-xl font-bold tracking-tight">Adult English Reading Assessment</h1>
+            </div>
+            <div id="header-status" class="text-xs sm:text-sm font-medium bg-indigo-800/80 px-3 py-1.5 rounded-full border border-indigo-700">
+                Status: Diagnostic Mode
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- 1. WELCOME & STUDENT INFO FORM -->
+        <section id="screen-welcome" class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <span class="inline-block p-3 bg-indigo-50 text-indigo-600 rounded-full mb-3">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </span>
+                <h2 class="text-2xl font-bold text-slate-900">English Reading Proficiency Test</h2>
+                <p class="text-slate-600 text-sm mt-1">CEFR Level B1 (Intermediate) &bull; Adult Education Program</p>
+            </div>
+
+            <div class="bg-indigo-50/60 rounded-lg p-4 border border-indigo-100 text-sm text-slate-700 mb-6 space-y-2">
+                <h3 class="font-semibold text-indigo-950 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Instructions:
+                </h3>
+                <ul class="list-disc list-inside space-y-1 pl-1 text-slate-600">
+                    <li>This assessment consists of <strong>3 short reading texts</strong> based on adult life and career topics.</li>
+                    <li>There are <strong>12 multiple-choice questions</strong> testing main ideas, details, and context.</li>
+                    <li>At the end, you will receive an automatic score breakdown and a <strong>printable PDF report</strong>.</li>
+                </ul>
+            </div>
+
+            <form id="student-form" onsubmit="startAssessment(event)" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-medium text-slate-700 mb-1">Student Full Name *</label>
+                    <input type="text" id="student-name" required placeholder="e.g. Maria Garcia" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+                </div>
+                <div>
+                    <label for="student-id" class="block text-sm font-medium text-slate-700 mb-1">Student ID / Group / Email (Optional)</label>
+                    <input type="text" id="student-id" placeholder="e.g. B1-Evening Group / ID-84920" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span>Start Assessment</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- 2. ASSESSMENT INTERFACE (PASSAGES & QUESTIONS) -->
+        <section id="screen-test" class="hidden">
+            <!-- Progress Bar -->
+            <div class="mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="w-full sm:w-2/3">
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                        <span id="passage-indicator">Text 1 of 3</span>
+                        <span id="progress-text">0% Completed</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-indigo-600 h-2.5 transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button onclick="switchTab('passage-1')" id="tab-btn-1" class="tab-nav flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition border border-indigo-600 bg-indigo-600 text-white">Part 1</button>
+                    <button onclick="switchTab('passage-2')" id="tab-btn-2" class="tab-nav flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">Part 2</button>
+                    <button onclick="switchTab('passage-3')" id="tab-btn-3" class="tab-nav flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">Part 3</button>
+                </div>
+            </div>
+
+            <!-- Content Area: Split View on Desktop -->
+            <div id="assessment-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Box: Reading Passage -->
+                <div class="lg:col-span-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] overflow-y-auto">
+                    <div class="border-b border-slate-100 pb-3 mb-4">
+                        <span id="passage-tag" class="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded">Text 1</span>
+                        <h3 id="passage-title" class="text-xl font-bold text-slate-900 mt-2">Loading...</h3>
+                    </div>
+                    <div id="passage-text" class="prose prose-slate text-slate-700 leading-relaxed text-sm sm:text-base space-y-3">
+                        <!-- Passage text dynamically loaded -->
+                    </div>
+                </div>
+
+                <!-- Right Box: Questions -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div id="questions-container" class="space-y-6">
+                        <!-- Questions dynamically loaded -->
+                    </div>
+
+                    <!-- Navigation / Submit Bar -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
+                        <button id="prev-tab-btn" onclick="prevPassage()" class="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg font-medium text-sm hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            &larr; Previous
+                        </button>
+                        <button id="next-tab-btn" onclick="nextPassage()" class="px-5 py-2 bg-indigo-600 text-white rounded-lg font-medium text-sm hover:bg-indigo-700 transition">
+                            Next &rarr;
+                        </button>
+                        <button id="submit-btn" onclick="handleFinishClick()" class="hidden px-6 py-2 bg-emerald-600 text-white rounded-lg font-semibold text-sm hover:bg-emerald-700 transition shadow-md">
+                            Finish & View Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RESULTS & PRINT REPORT SCREEN -->
+        <section id="screen-results" class="hidden max-w-4xl mx-auto space-y-6">
+            
+            <!-- Top Controls (no print) -->
+            <div class="no-print bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Assessment Completed</h2>
+                    <p class="text-xs text-slate-500">Review your detailed reading proficiency score below.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition flex items-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>Print / Save to PDF</span>
+                    </button>
+                    <button onclick="showResetModal()" class="border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 rounded-lg text-sm transition">
+                        Retake Test
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Certificate & Scorecard Container -->
+            <div class="bg-white rounded-xl shadow-md border border-slate-200 p-6 sm:p-10 print-card space-y-8">
+                
+                <!-- Print Header Info -->
+                <div class="print-header flex justify-between items-start border-b border-slate-200 pb-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-indigo-900 text-white text-xs font-bold px-2.5 py-0.5 rounded">CEFR B1</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Reading Assessment</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-900">Reading Proficiency Report</h2>
+                        <p class="text-sm text-slate-600">Adult Continuing Education - English Language Program</p>
+                    </div>
+                    <div class="text-right text-sm text-slate-600">
+                        <p class="font-semibold text-slate-800" id="res-date">Date: --/--/----</p>
+                        <p id="res-student-id-display" class="text-xs text-slate-500 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <!-- Student Details Summary Box -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Student Name</p>
+                        <p id="res-student-name" class="font-bold text-slate-900 text-base">---</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">Score Achieved</p>
+                        <p id="res-score-number" class="font-bold text-indigo-600 text-base">0 / 12</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold">CEFR Level Status</p>
+                        <p id="res-cefr-status" class="font-bold text-slate-900 text-base">---</p>
+                    </div>
+                </div>
+
+                <!-- Main Performance Banner -->
+                <div id="performance-banner" class="p-5 rounded-xl border flex flex-col sm:flex-row items-center gap-5">
+                    <!-- Dynamic Icon / Badge -->
+                    <div id="banner-icon" class="w-16 h-16 rounded-full flex items-center justify-center font-bold text-2xl shrink-0">
+                        --
+                    </div>
+                    <div>
+                        <h3 id="banner-title" class="text-lg font-bold">---</h3>
+                        <p id="banner-desc" class="text-sm leading-relaxed mt-1">---</p>
+                    </div>
+                </div>
+
+                <!-- Breakdown by Skill Section -->
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 mb-3 border-l-4 border-indigo-600 pl-3">
+                        Performance Breakdown by Section
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-xs font-semibold text-slate-500">Part 1: Flexible Work</p>
+                            <p id="score-p1" class="text-lg font-bold text-slate-800 mt-1">0 / 4</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Main ideas & specific workplace details.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-xs font-semibold text-slate-500">Part 2: Eco-Tourism</p>
+                            <p id="score-p2" class="text-lg font-bold text-slate-800 mt-1">0 / 4</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Contextual vocabulary & inference.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-xs font-semibold text-slate-500">Part 3: Lifelong Learning</p>
+                            <p id="score-p3" class="text-lg font-bold text-slate-800 mt-1">0 / 4</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Author's purpose & recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Answer Key Breakdown -->
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 mb-4 border-l-4 border-indigo-600 pl-3">
+                        Detailed Answer Review
+                    </h3>
+                    <div id="detailed-review-container" class="space-y-4">
+                        <!-- Questions review items generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Signoff Footer for Printed Document -->
+                <div class="pt-8 border-t border-slate-200 grid grid-cols-2 gap-8 text-center text-xs text-slate-500 print-only">
+                    <div>
+                        <div class="border-b border-slate-300 w-3/4 mx-auto mb-2 h-12"></div>
+                        <p>Evaluator / Instructor Signature</p>
+                    </div>
+                    <div>
+                        <div class="border-b border-slate-300 w-3/4 mx-auto mb-2 h-12"></div>
+                        <p>Student Signature</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Dialogs for Non-blocking Alerts/Confirmations -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirmation</h3>
+            <p id="modal-text" class="text-sm text-slate-600 mt-2">Are you sure you want to proceed?</p>
+            <div class="mt-6 flex justify-end gap-3">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-200 text-slate-600 text-xs text-center py-4 no-print border-t border-slate-300 mt-8">
+        <p>CEFR B1 Adult Reading Assessment Tool &bull; Designed for printable score reports and continuous assessment.</p>
+    </footer>
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        // Assessment Data (Passages & Questions completely in English)
+        const assessmentData = [
+            {
+                id: "passage-1",
+                tag: "Part 1 &bull; Text 1",
+                title: "The Shift to Flexible Work Practices",
+                text: `
+                    <p>In recent years, the traditional nine-to-five office model has undergone significant changes. A growing number of companies worldwide now offer hybrid work options, allowing employees to divide their time between working from home and attending a physical office. This shift has created both benefits and challenges for modern professionals.</p>
+                    <p>According to recent workplace surveys, employees value flexibility because it eliminates daily travel time and allows for a healthier balance between professional duties and personal life. Many adults report feeling more productive when working in a quiet home environment, free from office interruptions. Additionally, remote work options have enabled people to spend more time with their families and manage domestic responsibilities more effectively.</p>
+                    <p>However, managing a hybrid schedule requires self-discipline and strong communication skills. Some workers express concerns about feeling isolated from their colleagues or finding it difficult to separate work hours from personal time. Employers are also adapting by introducing digital collaboration tools to maintain team cohesion and ensure project goals are met.</p>
+                `,
+                questions: [
+                    {
+                        id: "q1",
+                        qText: "1. What is the main idea of the text?",
+                        options: [
+                            { text: "A) Traditional offices are completely closing down globally.", correct: false },
+                            { text: "B) Hybrid work brings both advantages and practical challenges.", correct: true },
+                            { text: "C) Working from home causes employees to lose their jobs.", correct: false },
+                            { text: "D) Employees prefer traveling long distances to the office daily.", correct: false }
+                        ],
+                        explanation: "The text discusses both advantages (flexibility, time saved) and challenges (isolation, self-discipline) of hybrid work schedules."
+                    },
+                    {
+                        id: "q2",
+                        qText: "2. Why do many employees enjoy working from home according to paragraph 2?",
+                        options: [
+                            { text: "A) They don't have to work as many hours as before.", correct: false },
+                            { text: "B) They earn higher salaries when staying at home.", correct: false },
+                            { text: "C) They save commuting time and face fewer distractions.", correct: true },
+                            { text: "D) They no longer need to communicate with colleagues.", correct: false }
+                        ],
+                        explanation: "Paragraph 2 explicitly states: 'eliminates daily travel time and allows for a healthier balance... free from office interruptions'."
+                    },
+                    {
+                        id: "q3",
+                        qText: "3. What challenge mentioned in the text affects some hybrid workers?",
+                        options: [
+                            { text: "A) A complete lack of digital communication tools.", correct: false },
+                            { text: "B) Difficulty in separating working hours from home life.", correct: true },
+                            { text: "C) Being forced to move to a different city.", correct: false },
+                            { text: "D) Reduced family time during working days.", correct: false }
+                        ],
+                        explanation: "Paragraph 3 notes that workers find it difficult to separate work hours from personal time."
+                    },
+                    {
+                        id: "q4",
+                        qText: "4. The word 'cohesion' in paragraph 3 is closest in meaning to:",
+                        options: [
+                            { text: "A) Competition among staff", correct: false },
+                            { text: "B) Unity and team connection", correct: true },
+                            { text: "C) Financial growth", correct: false },
+                            { text: "D) Physical distance", correct: false }
+                        ],
+                        explanation: "'Team cohesion' refers to the unity and unified collaboration within a group."
+                    }
+                ]
+            },
+            {
+                id: "passage-2",
+                tag: "Part 2 &bull; Text 2",
+                title: "Sustainable Tourism: Exploring Responsibly",
+                text: `
+                    <p>Tourism is one of the world's largest economic sectors, providing millions of jobs and promoting cultural exchange. However, rapid growth in international travel has raised serious concerns regarding environmental degradation, over-tourism in historic cities, and the loss of local cultural identity.</p>
+                    <p>To address these issues, sustainable tourism—often called eco-tourism—has emerged as a vital alternative. The goal of sustainable tourism is to minimize the negative impact of travel while supporting local economies and conservation efforts. Travelers choosing eco-friendly options often stay in small, locally owned lodgings, consume regional food, and participate in guided nature tours that respect wildlife habitats.</p>
+                    <p>Experts emphasize that small changes in traveler behavior can make a substantial difference. Choosing public transportation instead of renting private cars, buying handmade crafts directly from local artisans, and avoiding single-use plastics are simple actions that protect destinations. As more adults seek meaningful holiday experiences, sustainable travel is transforming from a niche market into a global standard.</p>
+                `,
+                questions: [
+                    {
+                        id: "q5",
+                        qText: "5. What primary goal of sustainable tourism is highlighted in the text?",
+                        options: [
+                            { text: "A) To reduce international flight prices for travelers.", correct: false },
+                            { text: "B) To lessen negative environmental impact while helping local communities.", correct: true },
+                            { text: "C) To build large modern resort hotels in rural areas.", correct: false },
+                            { text: "D) To restrict all international travel to historic cities.", correct: false }
+                        ],
+                        explanation: "Paragraph 2 states the goal is to minimize negative travel impact while supporting local economies."
+                    },
+                    {
+                        id: "q6",
+                        qText: "6. According to paragraph 2, eco-friendly travelers prefer to:",
+                        options: [
+                            { text: "A) Stay in locally owned lodgings and eat regional food.", correct: true },
+                            { text: "B) Dine exclusively at international fast-food chains.", correct: false },
+                            { text: "C) Avoid interacting with local nature guides.", correct: false },
+                            { text: "D) Stay only in large luxury hotel chains.", correct: false }
+                        ],
+                        explanation: "The text explains eco-friendly travelers 'stay in small, locally owned lodgings, consume regional food'."
+                    },
+                    {
+                        id: "q7",
+                        qText: "7. Which action is recommended in the text to protect travel destinations?",
+                        options: [
+                            { text: "A) Renting private luxury cars for every journey.", correct: false },
+                            { text: "B) Purchasing single-use plastic bottles in bulk.", correct: false },
+                            { text: "C) Using public transport and buying goods from local artisans.", correct: true },
+                            { text: "D) Avoiding public transportation entirely.", correct: false }
+                        ],
+                        explanation: "Paragraph 3 recommends public transit and supporting local artisans as simple eco-friendly steps."
+                    },
+                    {
+                        id: "q8",
+                        qText: "8. The word 'substantial' in paragraph 3 means:",
+                        options: [
+                            { text: "A) Minor or unimportant", correct: false },
+                            { text: "B) Significant and noticeable", correct: true },
+                            { text: "C) Difficult to measure", correct: false },
+                            { text: "D) Temporary", correct: false }
+                        ],
+                        explanation: "'Substantial difference' means a significant, meaningful impact."
+                    }
+                ]
+            },
+            {
+                id: "passage-3",
+                tag: "Part 3 &bull; Text 3",
+                title: "Lifelong Learning in the Digital Era",
+                text: `
+                    <p>The concept of education as a phase that finishes in early adulthood is rapidly disappearing. In today's fast-moving job market, continuous education—commonly known as lifelong learning—has become essential for career development and personal growth.</p>
+                    <p>Advancements in digital technology have made education more accessible than ever before. Online learning platforms offer flexible short courses, professional certifications, and language modules that adults can complete around their work and family commitments. Many working adults enroll in digital courses to acquire new technical skills, adapt to industry developments, or prepare for a career change.</p>
+                    <p>Nevertheless, adult learners often face unique obstacles, such as managing limited time and regaining study habits after years away from the classroom. Educational experts advise adult students to set realistic weekly goals, dedicate specific hours to study, and actively practice skills in professional contexts. Ultimately, maintaining a growth mindset is key to staying competitive and fulfilled in modern professional life.</p>
+                `,
+                questions: [
+                    {
+                        id: "q9",
+                        qText: "9. What shift in education is described in paragraph 1?",
+                        options: [
+                            { text: "A) Education is now considered necessary only for young teenagers.", correct: false },
+                            { text: "B) Adults no longer need new skills after university.", correct: false },
+                            { text: "C) Learning is recognized as a continuous, lifelong process.", correct: true },
+                            { text: "D) Traditional universities are shutting down completely.", correct: false }
+                        ],
+                        explanation: "The text explains that education is no longer viewed as ending in youth, but as a continuous lifelong endeavor."
+                    },
+                    {
+                        id: "q10",
+                        qText: "10. How have digital platforms supported adult education?",
+                        options: [
+                            { text: "A) By offering flexible courses that fit around work and family.", correct: true },
+                            { text: "B) By replacing all teachers with artificial intelligence.", correct: false },
+                            { text: "C) By requiring full-time attendance on physical campuses.", correct: false },
+                            { text: "D) By making professional qualifications unnecessary.", correct: false }
+                        ],
+                        explanation: "Online platforms offer flexible courses that adults can manage alongside career and home duties."
+                    },
+                    {
+                        id: "q11",
+                        qText: "11. According to paragraph 3, a common obstacle for adult learners is:",
+                        options: [
+                            { text: "A) A lack of interest in professional growth.", correct: false },
+                            { text: "B) Managing limited time between responsibilities.", correct: true },
+                            { text: "C) An excess of free time during the weekdays.", correct: false },
+                            { text: "D) Being unable to access computer screens.", correct: false }
+                        ],
+                        explanation: "Paragraph 3 notes that adults encounter obstacles such as 'managing limited time and regaining study habits'."
+                    },
+                    {
+                        id: "q12",
+                        qText: "12. What advice is given to adult learners to succeed?",
+                        options: [
+                            { text: "A) Study without taking any rest breaks.", correct: false },
+                            { text: "B) Set realistic study goals and establish dedicated study hours.", correct: true },
+                            { text: "C) Avoid practicing skills in practical environments.", correct: false },
+                            { text: "D) Focus exclusively on theoretical exams.", correct: false }
+                        ],
+                        explanation: "Experts advise adult learners to set realistic weekly goals and dedicate specific study hours."
+                    }
+                ]
+            }
+        ];
+
+        // State Variables
+        let activeTabIndex = 0;
+        let studentInfo = { name: "", id: "", date: "" };
+        let userAnswers = {}; // { q1: index, q2: index, ... }
+
+        // Start Assessment
+        function startAssessment(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const idInput = document.getElementById('student-id').value.trim();
+
+            if (!nameInput) return;
+
+            studentInfo.name = nameInput;
+            studentInfo.id = idInput || "N/A";
+            const now = new Date();
+            studentInfo.date = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-test').classList.remove('hidden');
+
+            renderCurrentTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Switch active tab
+        function switchTab(passageId) {
+            const index = assessmentData.findIndex(p => p.id === passageId);
+            if (index !== -1) {
+                activeTabIndex = index;
+                renderCurrentTab();
+            }
+        }
+
+        function nextPassage() {
+            if (activeTabIndex < assessmentData.length - 1) {
+                activeTabIndex++;
+                renderCurrentTab();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevPassage() {
+            if (activeTabIndex > 0) {
+                activeTabIndex--;
+                renderCurrentTab();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Render passage and questions for active tab
+        function renderCurrentTab() {
+            const currentPassage = assessmentData[activeTabIndex];
+
+            // Update Progress Indicator & Titles
+            document.getElementById('passage-indicator').innerText = `Text ${activeTabIndex + 1} of ${assessmentData.length}`;
+            document.getElementById('passage-tag').innerHTML = currentPassage.tag;
+            document.getElementById('passage-title').innerText = currentPassage.title;
+            document.getElementById('passage-text').innerHTML = currentPassage.text;
+
+            // Nav Tabs Highlight
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`tab-btn-${i + 1}`);
+                if (i === activeTabIndex) {
+                    btn.className = "tab-nav flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition border border-indigo-600 bg-indigo-600 text-white shadow-sm";
+                } else {
+                    btn.className = "tab-nav flex-1 sm:flex-none px-3 py-1.5 rounded-md text-xs font-semibold transition border border-slate-300 bg-white text-slate-700 hover:bg-slate-50";
+                }
+            }
+
+            // Render Questions for this Passage
+            const qContainer = document.getElementById('questions-container');
+            qContainer.innerHTML = "";
+
+            currentPassage.questions.forEach((q) => {
+                const qBox = document.createElement('div');
+                qBox.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3";
+
+                let optionsHTML = "";
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[q.id] === optIndex;
+                    optionsHTML += `
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer transition text-sm ${isChecked ? 'bg-indigo-50 border-indigo-500 ring-1 ring-indigo-500' : 'bg-white'}">
+                            <input type="radio" name="${q.id}" value="${optIndex}" ${isChecked ? 'checked' : ''} onchange="recordAnswer('${q.id}', ${optIndex})" class="mt-0.5 text-indigo-600 focus:ring-indigo-500">
+                            <span class="text-slate-800 font-medium">${opt.text}</span>
+                        </label>
+                    `;
+                });
+
+                qBox.innerHTML = `
+                    <h4 class="font-bold text-slate-900 text-base">${q.qText}</h4>
+                    <div class="space-y-2 pt-1">${optionsHTML}</div>
+                `;
+                qContainer.appendChild(qBox);
+            });
+
+            // Button visibility controls
+            const prevBtn = document.getElementById('prev-tab-btn');
+            const nextBtn = document.getElementById('next-tab-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            prevBtn.disabled = (activeTabIndex === 0);
+
+            if (activeTabIndex === assessmentData.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+
+            updateProgressBar();
+        }
+
+        // Record student selection
+        function recordAnswer(questionId, optionIndex) {
+            userAnswers[questionId] = optionIndex;
+            updateProgressBar();
+        }
+
+        // Update overall percentage completed
+        function updateProgressBar() {
+            const totalQuestions = 12;
+            const answeredCount = Object.keys(userAnswers).length;
+            const percentage = Math.round((answeredCount / totalQuestions) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${percentage}% Completed (${answeredCount}/${totalQuestions})`;
+        }
+
+        // Handle Finish button click with non-blocking modal confirmation if incomplete
+        function handleFinishClick() {
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < 12) {
+                openModal(
+                    "Incomplete Assessment",
+                    `You have answered ${answeredCount} out of 12 questions. Would you like to submit your assessment anyway?`,
+                    "Submit Assessment",
+                    finishAssessment
+                );
+            } else {
+                finishAssessment();
+            }
+        }
+
+        // Finish Assessment & Display Detailed Scorecard
+        function finishAssessment() {
+            closeModal();
+
+            // Calculate Scores
+            let totalScore = 0;
+            let sectionScores = [0, 0, 0];
+
+            assessmentData.forEach((passage, pIdx) => {
+                passage.questions.forEach((q) => {
+                    const selectedOpt = userAnswers[q.id];
+                    if (selectedOpt !== undefined && q.options[selectedOpt].correct) {
+                        totalScore++;
+                        sectionScores[pIdx]++;
+                    }
+                });
+            });
+
+            // Fill Result Fields
+            document.getElementById('res-date').innerText = `Date: ${studentInfo.date}`;
+            document.getElementById('res-student-name').innerText = studentInfo.name;
+            document.getElementById('res-student-id-display').innerText = studentInfo.id !== "N/A" ? `ID: ${studentInfo.id}` : "";
+            document.getElementById('res-score-number').innerText = `${totalScore} / 12 (${Math.round((totalScore / 12) * 100)}%)`;
+
+            document.getElementById('score-p1').innerText = `${sectionScores[0]} / 4`;
+            document.getElementById('score-p2').innerText = `${sectionScores[1]} / 4`;
+            document.getElementById('score-p3').innerText = `${sectionScores[2]} / 4`;
+
+            // Evaluate CEFR level based on total score
+            const statusEl = document.getElementById('res-cefr-status');
+            const banner = document.getElementById('performance-banner');
+            const icon = document.getElementById('banner-icon');
+            const title = document.getElementById('banner-title');
+            const desc = document.getElementById('banner-desc');
+
+            if (totalScore >= 10) {
+                // High B1 / Ready for B2
+                statusEl.innerText = "CEFR B1 Competent / Mastery";
+                statusEl.className = "font-bold text-emerald-600 text-base";
+
+                banner.className = "p-5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900";
+                icon.className = "w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-2xl shrink-0";
+                icon.innerText = "A+";
+                title.innerText = "Exceptional Reading Proficiency (B1 Achieved)";
+                desc.innerText = "You demonstrate a strong ability to understand detailed arguments, extract main ideas, and infer meaning in adult-oriented texts. You are well prepared to transition toward upper-intermediate (B2) learning materials.";
+            } else if (totalScore >= 7) {
+                // Solid B1
+                statusEl.innerText = "CEFR B1 Intermediate (Pass)";
+                statusEl.className = "font-bold text-indigo-600 text-base";
+
+                banner.className = "p-5 rounded-xl border bg-indigo-50 border-indigo-200 text-indigo-900";
+                icon.className = "w-16 h-16 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-2xl shrink-0";
+                icon.innerText = "B1";
+                title.innerText = "Solid B1 Intermediate Level";
+                desc.innerText = "You successfully comprehend main ideas and key details in standard written English on everyday, workplace, and social topics. Continued practice with contextual vocabulary and inference will strengthen your skills further.";
+            } else {
+                // Developing B1 / Needs reinforcement
+                statusEl.innerText = "Developing B1 (Review Recommended)";
+                statusEl.className = "font-bold text-amber-600 text-base";
+
+                banner.className = "p-5 rounded-xl border bg-amber-50 border-amber-200 text-amber-900";
+                icon.className = "w-16 h-16 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-2xl shrink-0";
+                icon.innerText = "B1-";
+                title.innerText = "Developing B1 Reading Proficiency";
+                desc.innerText = "You grasp broad concepts well but struggle with specific vocabulary and implicit details. Focus on regular reading practice, vocabulary building, and targeted skimming/scanning strategies.";
+            }
+
+            // Generate Detailed Review Breakdown
+            const reviewContainer = document.getElementById('detailed-review-container');
+            reviewContainer.innerHTML = "";
+
+            assessmentData.forEach((passage) => {
+                passage.questions.forEach((q) => {
+                    const selectedOpt = userAnswers[q.id];
+                    const isCorrect = selectedOpt !== undefined && q.options[selectedOpt].correct;
+                    const studentText = selectedOpt !== undefined ? q.options[selectedOpt].text : "Unanswered";
+                    const correctOpt = q.options.find(o => o.correct);
+
+                    const revItem = document.createElement('div');
+                    revItem.className = `p-4 rounded-lg border ${isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'}`;
+
+                    revItem.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-bold text-slate-900 text-sm">${q.qText}</h4>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded ${isCorrect ? 'bg-emerald-200 text-emerald-800' : 'bg-red-200 text-red-800'}">
+                                ${isCorrect ? 'Correct' : 'Incorrect'}
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs space-y-1 text-slate-700">
+                            <p><strong>Your Answer:</strong> <span class="${isCorrect ? 'text-emerald-700 font-medium' : 'text-red-700 font-medium'}">${studentText}</span></p>
+                            ${!isCorrect ? `<p><strong>Correct Answer:</strong> <span class="text-emerald-700 font-medium">${correctOpt.text}</span></p>` : ''}
+                            <p class="text-slate-500 pt-1 italic">Explanation: ${q.explanation}</p>
+                        </div>
+                    `;
+                    reviewContainer.appendChild(revItem);
+                });
+            });
+
+            // Show Results Screen
+            document.getElementById('screen-test').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+            document.getElementById('header-status').innerText = "Status: Completed";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Custom Modal Logic (Replacing alert/confirm)
+        function openModal(title, message, confirmText, onConfirmAction) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = message;
+            
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.innerText = confirmText;
+            confirmBtn.onclick = function() {
+                onConfirmAction();
+            };
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function showResetModal() {
+            openModal(
+                "Retake Assessment",
+                "Are you sure you want to retake the test? Your current answers and report will be cleared.",
+                "Retake Test",
+                resetAssessment
+            );
+        }
+
+        // Reset Assessment
+        function resetAssessment() {
+            closeModal();
+            userAnswers = {};
+            activeTabIndex = 0;
+            document.getElementById('student-form').reset();
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-test').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('header-status').innerText = "Status: Diagnostic Mode";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
